@@ -1,0 +1,13 @@
+{
+  "name": "sleep-tracker",
+  "version": "1.0.0",
+  "description": "SleepTracker — sleep log with duration, quality, and trends (0-dep vanilla JS)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/"
+  },
+  "author": "user",
+  "license": "MIT",
+  "keywords": ["sleep", "tracker", "health", "vanilla"]
+}

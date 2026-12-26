@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SleepTracker — Theo dõi giấc ngủ</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><span class="brand-emoji">😴</span> <span>SleepTracker</span></div>
+    <div class="topbar-stats" id="topbarStats"></div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-view="dashboard">📊 Dashboard</button>
+    <button class="tab" data-view="history">📜 Lịch sử</button>
+    <button class="tab" data-view="log">➕ Ghi giấc ngủ</button>
+  </nav>
+
+  <main class="content">
+    <!-- Dashboard -->
+    <section class="view active" id="view-dashboard">
+      <div class="stats-grid" id="statsGrid"></div>
+      <div class="card">
+        <div class="card-head"><h2>📈 Giấc ngủ 7 ngày qua</h2></div>
+        <div class="week-bars" id="weekBars"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>⭐ Giấc ngủ gần nhất</h2></div>
+        <div id="recentSleep"></div>
+      </div>
+    </section>
+
+    <!-- History -->
+    <section class="view" id="view-history">
+      <div class="toolbar">
+        <input id="searchInput" type="search" placeholder="🔍 Tìm theo ngày, ghi chú..." aria-label="Tìm">
+        <select id="sortBy" aria-label="Sắp xếp">
+          <option value="default">📅 Mới nhất</option>
+          <option value="duration">⏱️ Giấc dài nhất</option>
+          <option value="quality">⭐ Chất lượng</option>
+        </select>
+      </div>
+      <div id="historyList"></div>
+    </section>
+
+    <!-- Log -->
+    <section class="view" id="view-log">
+      <div class="card add-card">
+        <div class="card-head"><h2 id="logTitle">➕ Ghi giấc ngủ</h2></div>
+        <form id="sleepForm" class="sleep-form">
+          <div class="form-row">
+            <label>Ngày
+              <input id="fDate" type="date" required>
+            </label>
+            <label>Chất lượng
+              <div class="quality-selector" id="qualitySelector">
+                <button type="button" data-q="1">😩</button>
+                <button type="button" data-q="2">😔</button>
+                <button type="button" data-q="3">😐</button>
+                <button type="button" data-q="4">🙂</button>
+                <button type="button" data-q="5">😄</button>
+              </div>
+            </label>
+          </div>
+          <div class="form-row">
+            <label>Giờ ngủ
+              <input id="fBedtime" type="time" value="23:00" required>
+            </label>
+            <label>Giờ thức
+              <input id="fWaketime" type="time" value="07:00" required>
+            </label>
+          </div>
+          <label>Ghi chú
+            <input id="fNotes" type="text" maxlength="300" placeholder="Cảm nhận về giấc ngủ...">
+          </label>
+          <div class="duration-preview" id="durationPreview">Thời gian ngủ: 8h 0p</div>
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">💾 Lưu</button>
+            <button type="button" class="btn-ghost" id="btnCancelEdit" style="display:none">Hủy</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">SleepTracker · Theo dõi giấc ngủ — lưu trên máy bạn</footer>
+</div>
+<div class="toast" id="toast"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
